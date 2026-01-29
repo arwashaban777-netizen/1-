@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gaza Gate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body id="home">
+
+<!-- ================= HEADER ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="fa-solid fa-briefcase"></i> Gaza Gate
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#home"><i class="fa-solid fa-house"></i> Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#about"><i class="fa-solid fa-circle-info"></i> About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#jobs"><i class="fa-solid fa-briefcase"></i> Jobs</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#skills"><i class="fa-solid fa-list-check"></i> Skills</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#media"><i class="fa-solid fa-video"></i> Media</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section id="hero" class="home">
+    <div class="home-overlay"></div>
+    <div class="home-content text-center">
+        <h2><i class="fa-solid fa-globe"></i> Welcome to Our Job Portal</h2>
+        <p class="lead">Discover the best job opportunities in The Gaza Strip .</p>
+        <a href="#jobs" class="btn btn-primary">
+            <i class="fa-solid fa-magnifying-glass"></i> Explore Jobs
+        </a>
+    </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="about py-5">
+    <div class="container text-center">
+        <h2 class="title">About Us</h2>
+        <div class="line mx-auto mb-4"></div>
+
+        <p class="desc">
+            Gaza Gate connects job seekers with temporary opportunities across Gaza,
+            supporting the local economy and reducing unemployment.
+        </p>
+
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <h3><i class="fa-solid fa-eye"></i> Vision</h3>
+                <p>Leading platform for temporary jobs in Gaza</p>
+            </div>
+            <div class="col-md-4">
+                <h3><i class="fa-solid fa-bullseye"></i> Mission</h3>
+                <p>Provide fast and accessible job opportunities</p>
+            </div>
+            <div class="col-md-4">
+                <h3><i class="fa-solid fa-flag-checkered"></i> Goals</h3>
+                <p>Support reconstruction and employment</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= JOBS ================= -->
+<section id="jobs" class="py-5">
+    <div class="container">
+        <h2 class="mb-3">
+            <i class="fa-solid fa-briefcase"></i> Available Job Opportunities
+        </h2>
+
+        <input type="text" id="jobSearch" class="form-control mb-2" placeholder="🔍 Search jobs...">
+
+        <select id="jobFilter" class="form-select mb-3">
+            <option value="all">All Fields</option>
+            <option value="medical">Medical</option>
+            <option value="admin">Admin</option>
+            <option value="it">IT</option>
+            <option value="education">Education</option>
+        </select>
+
+        <table class="table table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th><i class="fa-solid fa-id-badge"></i> Job Title</th>
+                    <th><i class="fa-solid fa-layer-group"></i> Field</th>
+                    <th><i class="fa-solid fa-location-dot"></i> Location</th>
+                    <th><i class="fa-solid fa-clock"></i> Duration</th>
+                    <th><i class="fa-solid fa-dollar-sign"></i> Salary</th>
+                    <th><i class="fa-solid fa-circle-check"></i> Status</th>
+                    <th><i class="fa-solid fa-hand-pointer"></i> Action</th>
+                </tr>
+            </thead>
+            <tbody id="jobsTableBody">
+                <!-- JS -->
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ================= MODAL ================= -->
+<div class="modal fade" id="jobModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="modalJobTitle"></h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Field:</strong> <span id="modalJobCategory"></span></p>
+                <p><strong>Location:</strong> <span id="modalJobLocation"></span></p>
+                <p><strong>Duration:</strong> <span id="modalJobDuration"></span></p>
+                <p><strong>Salary:</strong> <span id="modalJobSalary"></span></p>
+                <p><strong>Requirements:</strong> <span id="modalJobRequirements"></span></p>
+                <p id="modalJobDescription"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= MEDIA ================= -->
+<section id="media" class="py-5 bg-light text-center">
+    <div class="container">
+        <h2><i class="fa-solid fa-video"></i> Training Media</h2>
+        <div class="line mx-auto mb-4"></div>
+        <video controls width="70%" autoplay muted loop>
+            <source src="./videos/Gaza jobs project.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو
+        </video>
+    </div>
+</section>
+
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="py-5">
+    <div class="container">
+        <h2 class="text-center">
+            <i class="fa-solid fa-list-check"></i> Market Demanded Skills
+        </h2>
+
+        <table class="table table-striped mt-4">
+            <thead class="table-dark">
+                <tr>
+                    <th>Skill</th>
+                    <th>Field</th>
+                    <th>Demand</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Electrician</td><td>Technical</td><td>High</td></tr>
+                <tr><td>Teacher Assistant</td><td>Education</td><td>High</td></tr>
+                <tr><td>Artificial Intelligence</td><td>Information Technology</td><td>High</td></tr>
+                <tr><td>Electrician</td><td>Technical</td><td>High</td></tr>
+                <tr><td>Leadership & Influence</td><td>Admin</td><td>High</td></tr>
+                <tr><td>Cybersecurity</td><td>Information Technology</td><td>Medium</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="py-5">
+    <div class="container">
+        <h2 class="text-center">
+            <i class="fa-solid fa-paper-plane"></i> Apply for a Job
+        </h2>
+
+        <form class="col-md-8 mx-auto mt-4">
+            <input class="form-control mb-3" placeholder="👤 Full Name" required>
+            <input class="form-control mb-3" placeholder="📧 Email" required>
+            <textarea class="form-control mb-3" placeholder="✉️ Message"></textarea>
+            <button class="btn btn-primary w-100">
+                <i class="fa-solid fa-paper-plane"></i> Submit
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-dark text-white text-center p-3">
+    <i class="fa-solid fa-copyright"></i> 2026 Gaza Gate by : Nada Alnomilat
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./main.js"></script>
+
+</body>
+</html>
